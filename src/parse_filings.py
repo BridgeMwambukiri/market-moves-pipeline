@@ -42,12 +42,15 @@ def parse_filings(ticker: str, data: dict) -> pd.DataFrame:
 def load_raw(path: Path) -> dict:
     return json.loads(path.read_text())
 
+def ticker_from_path(path: Path) -> str:
+    """AAPL_filings.json -> AAPL; XOM__0000034088_filings.json -> XOM"""
+    return path.stem.replace("_filings", "").split("__")[0]
 
 if __name__ == "__main__":
     PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
     frames = []
     for path in sorted(RAW_DIR.glob("*_filings.json")):
-        ticker = path.stem.replace("_filings", "")
+        ticker = ticker_from_path(path)
         df = parse_filings(ticker, load_raw(path))
         frames.append(df)
         print(f"{ticker}: kept {len(df)} filings")

@@ -14,6 +14,8 @@ TICKERS = [
 ]
 
 CIK_URL = "https://www.sec.gov/files/company_tickers.json"
+# Tickers whose filings also sit under an older SEC entity (e.g. after a restructuring)
+EXTRA_CIKS = {"XOM": ["0000034088"]}
 
 
 def build_cik_map(raw: dict, tickers: list):

@@ -6,7 +6,7 @@ from pathlib import Path
 import requests
 from dotenv import load_dotenv
 
-from src.tickers import load_cik_map
+from src.tickers import EXTRA_CIKS, load_cik_map
 
 RAW_DIR = Path("data/raw")
 BASE_URL = "https://data.sec.gov/submissions/CIK{cik}.json"
@@ -59,12 +59,21 @@ def save_raw(ticker: str, data: dict) -> Path:
     path.write_text(json.dumps(data))
     return path
 
+def ticker_from_path(path: Path) -> str:
+    """AAPL_filings.json -> AAPL; XOM__0000034088_filings.json -> XOM"""
+    return path.stem.replace("_filings", "").split("__")[0]
 
 if __name__ == "__main__":
     ciks, missing = load_cik_map()
     if missing:
         print("No CIK found for:", ", ".join(missing))
-    for ticker, cik in ciks.items():
+
+    # Extra entities get their own file so filing URLs keep the right CIK
+    jobs = list(ciks.items())
+    for ticker, extra in EXTRA_CIKS.items():
+        jobs += [(f"{ticker}__{cik}", cik) for cik in extra]
+
+    for label, cik in jobs:
         try:
             data = fetch_filings(cik)
             names = pages_to_fetch(data)
@@ -73,9 +82,9 @@ if __name__ == "__main__":
                 time.sleep(0.5)  # stay well under the SEC's rate limit
                 pages.append(fetch_page(name))
             data = merge_pages(data, pages)
-            path = save_raw(ticker, data)
+            path = save_raw(label, data)
             total = len(data["filings"]["recent"]["form"])
-            print(f"{ticker}: {total} filings ({len(names)} extra pages) saved to {path}")
+            print(f"{label}: {data.get('name')} | {total} filings ({len(names)} extra pages) saved to {path}")
         except Exception as e:
-            print(f"{ticker}: failed ({e})")
+            print(f"{label}: failed ({e})")
         time.sleep(0.5)
