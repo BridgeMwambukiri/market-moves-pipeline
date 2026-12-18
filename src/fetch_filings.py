@@ -6,14 +6,7 @@ from pathlib import Path
 import requests
 from dotenv import load_dotenv
 
-# Ticker -> CIK (10 digits, zero-padded)
-CIKS = {
-    "AAPL": "0000320193",
-    "MSFT": "0000789019",
-    "JPM": "0000019617",
-    "XOM": "0000034088",
-    "JNJ": "0000200406",
-}
+from src.tickers import load_cik_map
 
 RAW_DIR = Path("data/raw")
 BASE_URL = "https://data.sec.gov/submissions/CIK{cik}.json"
@@ -68,7 +61,10 @@ def save_raw(ticker: str, data: dict) -> Path:
 
 
 if __name__ == "__main__":
-    for ticker, cik in CIKS.items():
+    ciks, missing = load_cik_map()
+    if missing:
+        print("No CIK found for:", ", ".join(missing))
+    for ticker, cik in ciks.items():
         try:
             data = fetch_filings(cik)
             names = pages_to_fetch(data)

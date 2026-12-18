@@ -1,8 +1,10 @@
+import time
 from pathlib import Path
 
 import yfinance as yf
 
-TICKERS = ["AAPL", "MSFT", "JPM", "XOM", "JNJ"]
+from src.tickers import TICKERS
+
 RAW_DIR = Path("data/raw")
 
 
@@ -30,3 +32,4 @@ if __name__ == "__main__":
             print(f"{ticker}: {len(df)} rows saved to {path}")
         except Exception as e:
             print(f"{ticker}: failed ({e})")
+        time.sleep(1)
