@@ -40,3 +40,9 @@ def test_builds_correct_url():
 def test_dates_are_real_dates():
     df = parse_filings.parse_filings("AAPL", FAKE_DATA)
     assert pd.api.types.is_datetime64_any_dtype(df["filing_date"])
+
+def test_ticker_from_path_handles_extra_entity_files():
+    from pathlib import Path
+
+    assert parse_filings.ticker_from_path(Path("AAPL_filings.json")) == "AAPL"
+    assert parse_filings.ticker_from_path(Path("XOM__0000034088_filings.json")) == "XOM"
