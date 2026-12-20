@@ -1,0 +1,59 @@
+name: Weekly digest
+
+on:
+  schedule:
+    - cron: "0 22 * * 5"   # Fridays, 22:00 UTC (after the US market closes)
+  workflow_dispatch:        # lets you start it by hand from the Actions tab
+
+permissions:
+  contents: read
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+      DIGEST_EMAIL_USER: ${{ secrets.DIGEST_EMAIL_USER }}
+      DIGEST_EMAIL_APP_PASSWORD: ${{ secrets.DIGEST_EMAIL_APP_PASSWORD }}
+      DIGEST_RECIPIENTS: ${{ secrets.DIGEST_RECIPIENTS }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run tests
+        run: python -m pytest
+
+      - name: Fetch prices
+        run: python -m src.fetch_prices
+
+      - name: Fetch filings
+        run: python -m src.fetch_filings
+
+      - name: Parse filings
+        run: python src/parse_filings.py
+
+      - name: Compute price features
+        run: python src/process_prices.py
+
+      - name: Build model features
+        run: python -m src.features
+
+      - name: Build digest
+        run: python -m src.digest
+
+      - name: Save digest as a downloadable file
+        uses: actions/upload-artifact@v4
+        with:
+          name: digest
+          path: digests/
+
+      - name: Email digest
+        run: python -m src.send_digest

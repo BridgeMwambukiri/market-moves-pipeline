@@ -11,10 +11,10 @@ COMPANY MOVES WITH A NEARBY FILING
    - Dec 15, 2026: 8-K (reports a major company event, such as an earnings release or leadership change)
      https://www.sec.gov/Archives/edgar/data/78003/000007800326000139/pfe-20261215.htm
 
-NO FILING FOUND NEARBY
-- CVX: DOWN 5.5% on Dec 11, 2026. No filing in the prior 3 days, so the cause may be news or the broader market.
-- XOM: DOWN 5.3% on Dec 11, 2026. No filing in the prior 3 days, so the cause may be news or the broader market.
-- PEP: UP 3.6% on Dec 14, 2026. No filing in the prior 3 days, so the cause may be news or the broader market.
+NO 8-K, 10-Q OR 10-K FOUND NEARBY
+- CVX: DOWN 5.5% on Dec 11, 2026. No 8-K, 10-Q or 10-K in the prior 3 days, so the cause may be news or the broader market.
+- XOM: DOWN 5.3% on Dec 11, 2026. No 8-K, 10-Q or 10-K in the prior 3 days, so the cause may be news or the broader market.
+- PEP: UP 3.6% on Dec 14, 2026. No 8-K, 10-Q or 10-K in the prior 3 days, so the cause may be news or the broader market.
 
 Not financial advice. This digest flags unusual price moves and shows SEC filings
 released around the same time. Timing does not prove cause.

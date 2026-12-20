@@ -45,9 +45,9 @@ COMPANY MOVES WITH A NEARBY FILING
 {% endif %}
 {% if no_filing %}
 
-NO FILING FOUND NEARBY
+NO 8-K, 10-Q OR 10-K FOUND NEARBY
 {% for m in no_filing %}
-- {{ m.ticker }}: {{ m.direction }} {{ m.pct }}% on {{ m.date }}. No filing in the prior {{ lookback }} days, so the cause may be news or the broader market.
+- {{ m.ticker }}: {{ m.direction }} {{ m.pct }}% on {{ m.date }}. No 8-K, 10-Q or 10-K in the prior {{ lookback }} days, so the cause may be news or the broader market.
 {% endfor %}
 {% endif %}
 
