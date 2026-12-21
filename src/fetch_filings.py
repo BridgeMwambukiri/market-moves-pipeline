@@ -59,9 +59,7 @@ def save_raw(ticker: str, data: dict) -> Path:
     path.write_text(json.dumps(data))
     return path
 
-def ticker_from_path(path: Path) -> str:
-    """AAPL_filings.json -> AAPL; XOM__0000034088_filings.json -> XOM"""
-    return path.stem.replace("_filings", "").split("__")[0]
+
 
 if __name__ == "__main__":
     ciks, missing = load_cik_map()
